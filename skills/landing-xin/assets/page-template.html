@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tên dự án</title>
+<meta name="description" content="Một câu mô tả trang, dưới 155 ký tự.">
+<meta property="og:image" content="img/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/poster.jpg" fetchpriority="high">
+<style>
+  /* 1. TOKEN: đổi màu, font ở đây là đổi cả trang */
+  :root {
+    --bg: #f7f4ee;
+    --ink: #17150f;
+    --muted: #6b665c;
+    --line: #e4ded2;
+    --accent: #1f5c4a;      /* màu nhấn: chỉ cho nút chính */
+    --accent-ink: #ffffff;
+    --font: 'Be Vietnam Pro', system-ui, sans-serif;
+    --col: 880px;           /* cột chữ 760-960 */
+    --gutter: clamp(16px, 5vw, 48px);
+    --scrub-bg: #dfe8ee;    /* màu nền sau video, gần màu khung đầu */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12110e; --ink: #f2eee6; --muted: #a39d90; --line: #2b2923;
+      --accent: #7fc4a9; --accent-ink: #0c1a14;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12110e; --ink: #f2eee6; --muted: #a39d90; --line: #2b2923;
+    --accent: #7fc4a9; --accent-ink: #0c1a14;
+  }
+
+  /* 2. NỀN TẢNG */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); }
+  img, video { display: block; max-width: 100%; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+
+  .wrap { width: min(var(--col), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+  /* 3. MÀN ĐẦU: 1 tiêu đề + 1 nút + 1 hình */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), transparent 55%); }
+  .hero__body { position: relative; z-index: 1; padding: 0 var(--gutter) clamp(40px, 10vh, 112px); }
+  .hero h1 { font-size: clamp(40px, 8vw, 104px); line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; max-width: 12ch; }
+  .hero p { margin-top: 16px; font-size: clamp(17px, 1.6vw, 20px); max-width: 36ch; opacity: .92; }
+
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; margin-top: 28px;
+         border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500;
+         text-decoration: none; transition: transform .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* 4. KHỐI NỘI DUNG: 1 tiêu đề ngắn + 1-2 dòng + hình */
+  .block { padding: clamp(72px, 14vh, 160px) 0; }
+  .block h2 { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.08; font-weight: 700; letter-spacing: -0.015em; max-width: 16ch; }
+  .block p { margin-top: 16px; color: var(--muted); max-width: 52ch; font-size: 18px; }
+  .block__img { margin-top: 48px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+  .block__img--bleed { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); border-radius: 0; }
+
+  /* Số liệu: con số to, nhãn nhỏ */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; margin-top: 48px; }
+  .stats b { display: block; font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 700; }
+  .stats span { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+  /* Dải thẻ trượt ngang */
+  .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 48px var(--gutter) 8px;
+          scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 min(78vw, 360px); scroll-snap-align: start; }
+  .card img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; transition: transform .5s ease; }
+  .card:hover img { transform: scale(1.02); }
+  .card h3 { margin-top: 14px; font-size: 18px; font-weight: 500; }
+  .card p { margin-top: 4px; color: var(--muted); font-size: 15px; }
+
+  .end { text-align: center; border-top: 1px solid var(--line); }
+  .end h2 { margin-inline: auto; }
+  .end p { margin-inline: auto; }
+
+  footer { padding: 32px var(--gutter); color: var(--muted); font-size: 14px; text-align: center; }
+
+  /* 5. HIỆN DẦN KHI CUỘN (chỉ transform + opacity) */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; transition: none; }
+    .btn, .card img { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MỨC A: màn đầu là ảnh. MỨC B/C: thay <header class="hero"> bằng <section id="phim"></section> (xem cuối file) -->
+<header class="hero">
+  <img class="hero__img" src="img/poster.jpg" alt="Mô tả ngắn ảnh màn đầu" fetchpriority="high">
+  <div class="hero__body">
+    <h1>Tiêu đề lớn, dưới 8 chữ</h1>
+    <p>Một câu nói rõ trang này cho ai và có gì.</p>
+    <a class="btn" href="#lien-he">Hành động chính</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+  <section class="block">
+    <div class="wrap">
+      <h2 class="rv">Vì sao nên quan tâm</h2>
+      <p class="rv">Một đến hai dòng, viết như người nói chuyện.</p>
+      <img class="block__img rv" src="img/1.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="rv">Điều nổi bật</h2>
+      <p class="rv">Một đến hai dòng.</p>
+    </div>
+    <div class="rail">
+      <article class="card rv"><img src="img/c1.webp" alt="" loading="lazy"><h3>Thẻ một</h3><p>Một dòng.</p></article>
+      <article class="card rv"><img src="img/c2.webp" alt="" loading="lazy"><h3>Thẻ hai</h3><p>Một dòng.</p></article>
+      <article class="card rv"><img src="img/c3.webp" alt="" loading="lazy"><h3>Thẻ ba</h3><p>Một dòng.</p></article>
+      <article class="card rv"><img src="img/c4.webp" alt="" loading="lazy"><h3>Thẻ bốn</h3><p>Một dòng.</p></article>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="rv">Bằng chứng bằng con số</h2>
+      <div class="stats">
+        <div class="rv"><b>12'</b><span>tới hồ</span></div>
+        <div class="rv"><b>38</b><span>tầng</span></div>
+        <div class="rv"><b>2026</b><span>bàn giao</span></div>
+      </div>
+      <img class="block__img block__img--bleed rv" src="img/2.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="block end" id="lien-he">
+    <div class="wrap">
+      <h2 class="rv">Lời mời cuối, ngắn</h2>
+      <p class="rv">Một dòng giảm lo lắng: miễn phí, không ràng buộc, trả lời trong 24 giờ.</p>
+      <a class="btn rv" href="#">Hành động chính</a>
+    </div>
+  </section>
+</main>
+
+<footer>© Tên dự án</footer>
+
+<script>
+  // Hiện dần khi cuộn
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+
+<!-- MỨC B/C: bỏ comment, thay <header class="hero"> bằng <section id="phim"></section>
+<script src="scrub.js"></script>
+<script>
+  Scrub.mount('#phim', {
+    src: 'v/film.mp4', srcMobile: 'v/film-m.mp4',
+    poster: 'img/poster.jpg', length: 500, skipTo: '#noi-dung',
+    captions: [
+      { from: 0.02, to: 0.2, html: '<h1 style="font-size:clamp(40px,8vw,96px);line-height:1.02">Tiêu đề lớn</h1>' },
+      { from: 0.6, to: 0.85, html: '<h2 style="font-size:clamp(28px,4vw,48px)">Nhịp thứ hai</h2><p>Một dòng.</p>' }
+    ]
+  });
+</script>
+-->
+</body>
+</html>

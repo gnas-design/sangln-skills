@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard phương án</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#15140f; --muted:#6d685d; --line:#e3ddd1; --accent:#1f5c4a; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#121110; --card:#1c1b18; --ink:#f1ede5; --muted:#a29c8f; --line:#2c2a25; --accent:#7fc4a9; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 'Be Vietnam Pro', system-ui, sans-serif; }
+  .page { width: min(1440px, 100% - 32px); margin: 0 auto; padding: 48px 0 96px; }
+  header h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0; }
+  header p { color: var(--muted); margin: 12px 0 0; max-width: 60ch; }
+
+  .opt { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .opt__head { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  .opt__head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; }
+  .opt__head .tag { font-size: 14px; color: var(--muted); }
+  .opt__idea { font-size: 19px; margin: 12px 0 0; max-width: 70ch; }
+  .opt__ref { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+  .frame { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--line); }
+  .frame div { padding: 12px 14px 16px; }
+  .frame b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .frame p { margin: 4px 0 0; font-size: 15px; }
+  .frame q { display: block; margin-top: 8px; font-size: 14px; font-weight: 700; quotes: none; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; font-size: 15px; }
+  .facts span { color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); }
+  .pick { margin-top: 24px; font-size: 18px; max-width: 70ch; }
+  .pick b { font-weight: 700; }
+  @media (max-width: 640px) { table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="page" id="app"></div>
+<script>
+/* Sửa dữ liệu ở đây. img: đường dẫn ảnh khung (ảnh thật hoặc ảnh AI đủ thật). */
+const TITLE = 'Tên dự án - storyboard';
+const INTRO = 'Ba hướng cho landing page. Mỗi hướng đọc từ trái sang phải theo thứ tự cuộn. Anh/chị chọn một, hoặc nói em ghép ý nào với ý nào.';
+const OPTIONS = [
+  {
+    name: 'Bay qua mây',
+    tag: 'Mức C - oneshot',
+    idea: 'Người xem bắt đầu trên mây, hạ xuống thành phố, bay thẳng vào căn hộ.',
+    ref: 'Mượn: nhịp mở đầu bay qua sương của trang tham khảo. Khác: thành phố Việt Nam, kết thúc ở ban công nhìn hồ.',
+    frames: [
+      { img: 'img/a1.jpg', beat: 'Trên mây, chữ tiêu đề lớn', text: 'Sống trên cao, giữa lòng phố' },
+      { img: 'img/a2.jpg', beat: 'Sương tan, thấy hồ và phố' },
+      { img: 'img/a3.jpg', beat: 'Hạ xuống trước toà nhà, dừng 1 giây ở tầng 25', text: 'Tầng 25' },
+      { img: 'img/a4.jpg', beat: 'Lao vào ô cửa sổ, mở ra phòng khách nắng sớm' },
+      { img: 'img/a5.jpg', beat: 'Ra ban công, mờ dần xuống danh sách căn' }
+    ],
+    effort: '3-4 ngày', risk: 'AI vẽ toà mỗi cảnh một kiểu; cần mô hình 3D thật cho toà'
+  },
+  {
+    name: 'Một ngày thường',
+    tag: 'Mức A - ảnh + chuyển động',
+    idea: 'Bốn khoảnh khắc trong ngày ở căn hộ, mỗi khoảnh khắc một ảnh lớn.',
+    ref: '',
+    frames: [
+      { img: 'img/b1.jpg', beat: '6 giờ sáng, nắng qua rèm', text: 'Một ngày ở đây bắt đầu thế này' },
+      { img: 'img/b2.jpg', beat: 'Bếp, ly cà phê dở' },
+      { img: 'img/b3.jpg', beat: 'Hồ bơi buổi chiều' },
+      { img: 'img/b4.jpg', beat: 'Đèn phòng khách buổi tối, nút xem căn' }
+    ],
+    effort: '1 ngày', risk: 'Ít ấn tượng hơn, cần ảnh thật đẹp'
+  }
+];
+const COMPARE = {
+  rows: ['Cảm giác', 'Thời gian', 'Tải trang', 'Rủi ro'],
+  cols: {
+    'Bay qua mây': ['Choáng ngợp, điện ảnh', '3-4 ngày', 'Video 10 MB, có poster', 'Nhất quán hình'],
+    'Một ngày thường': ['Ấm, gần gũi', '1 ngày', 'Rất nhẹ', 'Phụ thuộc ảnh']
+  }
+};
+const PICK = '<b>Em gợi ý: Bay qua mây</b>, vì trang cần gây ấn tượng ở 5 giây đầu và anh/chị đã có video flycam làm nền.';
+
+/* Không cần sửa phần dưới */
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+app.innerHTML = `
+  <header><h1>${esc(TITLE)}</h1><p>${esc(INTRO)}</p></header>
+  ${OPTIONS.map(o => `
+    <section class="opt">
+      <div class="opt__head"><h2>${esc(o.name)}</h2><span class="tag">${esc(o.tag)}</span></div>
+      <p class="opt__idea">${esc(o.idea)}</p>
+      ${o.ref ? `<p class="opt__ref">${esc(o.ref)}</p>` : ''}
+      <div class="frames">
+        ${o.frames.map((f, i) => `
+          <figure class="frame" style="margin:0">
+            <img src="${esc(f.img)}" alt="${esc(f.beat)}" loading="lazy">
+            <div><b>Khung ${i + 1}</b><p>${esc(f.beat)}</p>${f.text ? `<q>${esc(f.text)}</q>` : ''}</div>
+          </figure>`).join('')}
+      </div>
+      <div class="facts"><div><span>Thời gian: </span>${esc(o.effort)}</div><div><span>Rủi ro: </span>${esc(o.risk)}</div></div>
+    </section>`).join('')}
+  <section class="opt">
+    <div class="opt__head"><h2>So sánh</h2></div>
+    <table>
+      <thead><tr><th></th>${Object.keys(COMPARE.cols).map(k => `<th>${esc(k)}</th>`).join('')}</tr></thead>
+      <tbody>${COMPARE.rows.map((r, i) => `<tr><th>${esc(r)}</th>${Object.values(COMPARE.cols).map(v => `<td>${esc(v[i])}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <p class="pick">${PICK}</p>
+  </section>`;
+</script>
+</body>
+</html>
